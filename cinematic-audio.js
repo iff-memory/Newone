@@ -131,7 +131,7 @@
   }
 
   // ---- the score ----------------------------------------------------------------------------
-  // `off` lets the fallback (no WebGL) start at 20.6 s and still hear the right music.
+  // Follows C.timeline. `off` lets the fallback (no WebGL) start part-way and still hear the right music.
   A.start = (off = 0) => {
     const ctx = A.ctx; if (!ctx) return;
     if (ctx.state === "suspended") ctx.resume();
@@ -142,56 +142,52 @@
       const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = A.buf; g.gain.value = 0.9; src.connect(g); g.connect(A.master);
       src.start(ctx.currentTime + 0.25, Math.min(off, Math.max(0, A.buf.duration - 0.1)));
     }
+    const glints = (from, to, n, vol) => { for (let i = 0; i < n; i++) { const x = from + ((to - from) * i) / n + rnd() * 0.25, m = [86, 89, 91, 93, 98][(rnd() * 5) | 0], v = vol * (0.7 + rnd() * 0.6); at(x, (t) => ping(m, t, v)); } };
 
     // 1 Moon: deep space ambience, glints as the dust gathers
-    at(0, (t) => { sub(26, t, 7, 0.2); if (strings) pad([62, 69, 74, 81], t, 7, 0.035, 0.4); noise(t, 6.5, { ft: "lowpass", f0: 300, f1: 900, vol: 0.05, att: 3 }); });
-    for (let i = 0; i < 16; i++) { const x = 0.6 + i * 0.33 + rnd() * 0.2, m = [86, 89, 91, 93, 98][(rnd() * 5) | 0], v = 0.025 + rnd() * 0.02; at(x, (t) => ping(m, t, v)); }
-    at(4.3, (t) => noise(t, 2.4, { ft: "bandpass", f0: 200, f1: 2200, q: 0.8, vol: 0.09, att: 1.8 }));
+    at(0, (t) => { sub(26, t, 6, 0.2); if (strings) pad([62, 69, 74, 81], t, 6, 0.035, 0.4); noise(t, 5.5, { ft: "lowpass", f0: 300, f1: 900, vol: 0.05, att: 3 }); });
+    glints(0.6, 4.8, 14, 0.03);
+    at(3.6, (t) => noise(t, 2.2, { ft: "bandpass", f0: 200, f1: 2200, q: 0.8, vol: 0.09, att: 1.7 }));
 
-    // 2 Earth: the emotional rise
-    at(5.7, (t) => timp(t, 0.35));
+    // 2 Earth appears from behind the Moon: the emotional rise
+    at(5.2, (t) => timp(t, 0.35));
     if (strings) {
-      at(6, (t) => pad([38, 50, 57, 62, 65], t, 3.1, 0.075, 0.8)); at(9, (t) => pad([34, 46, 53, 58, 62], t, 3.1, 0.08, 1));
-      at(6.4, (t) => bow(69, t, 2.4, 0.05)); at(9, (t) => bow(70, t, 1.5, 0.05)); at(10.6, (t) => bow(72, t, 1.6, 0.055));
+      at(5.4, (t) => pad([38, 50, 57, 62, 65], t, 3.3, 0.075, 0.8)); at(8.5, (t) => pad([34, 46, 53, 58, 62], t, 3.2, 0.08, 1));
+      at(5.8, (t) => bow(69, t, 2.4, 0.05)); at(8.5, (t) => bow(70, t, 1.5, 0.05)); at(10, (t) => bow(72, t, 1.6, 0.055));
     }
-    at(9, (t) => timp(t, 0.3));
+    at(8.5, (t) => timp(t, 0.3));
 
-    // 3 India: cinematic transition and whooshes
+    // 3 Earth hero: the camera glides in and India turns to face us
+    at(10.4, (t) => noise(t, 3.4, { ft: "bandpass", f0: 180, f1: 2400, q: 0.9, vol: 0.1, att: 1.8 }));
     if (strings) {
-      at(12, (t) => pad([41, 53, 60, 65, 69], t, 3.1, 0.085, 1.1)); at(15, (t) => pad([36, 48, 55, 60, 64], t, 3.1, 0.09, 1.2)); at(18, (t) => pad([33, 45, 52, 57, 60], t, 3.4, 0.09, 1.1));
-      at(12.5, (t) => bow(77, t, 2.4, 0.055)); at(15, (t) => bow(76, t, 2.4, 0.055)); at(17.6, (t) => bow(72, t, 3.4, 0.06));
+      at(11.7, (t) => pad([41, 53, 60, 65, 69], t, 3.4, 0.085, 1.1)); at(14.8, (t) => pad([33, 45, 52, 57, 60], t, 3.4, 0.09, 1.2));
+      at(11.9, (t) => bow(77, t, 2.8, 0.055)); at(14.6, (t) => bow(76, t, 3.2, 0.055));
     }
-    at(12, (t) => timp(t, 0.35)); at(15, (t) => timp(t, 0.32)); at(18, (t) => timp(t, 0.3)); at(20.4, (t) => timp(t, 0.4));
-    at(12.4, (t) => noise(t, 3.6, { ft: "bandpass", f0: 180, f1: 2400, q: 0.9, vol: 0.12, att: 1.8 }));
-    at(16.4, (t) => noise(t, 3.3, { ft: "bandpass", f0: 2600, f1: 260, q: 0.9, vol: 0.1, att: 1.4 }));
-    at(19, (t) => noise(t, 2.6, { ft: "bandpass", f0: 300, f1: 5200, q: 0.7, vol: 0.14, att: 2 }));
+    at(12.5, (t) => timp(t, 0.3));
 
-    // 4 Garden: soft harp, light strings, leaves and birdsong
-    const chords = [[65, 69, 72, 77], [62, 65, 69, 74], [70, 74, 77, 82], [72, 76, 79, 84]], roots = [41, 38, 34, 36], shape = [0, 1, 2, 3, 2, 1, 2, 3];
-    chords.forEach((ch, c) => {
-      at(21 + c * 2, (t) => { if (strings) pad([roots[c], roots[c] + 12, roots[c] + 19, roots[c] + 24], t, 2.6, 0.05, 1.4); shape.forEach((n, j) => pluck(ch[n], t + j * 0.25, 0.055)); });
-    });
-    at(21, (t) => noise(t, 8, { ft: "bandpass", f0: 2400, f1: 3200, q: 0.5, vol: 0.018, att: 3 }));
-    [22.3, 23.4, 24.9, 26.2, 27.6].forEach((x, i) => at(x, (t) => chirp(t, [3300, 3900, 3000, 4200, 3600][i], 0.03)));
+    // 4 Earth dissolves into particles: a rising shimmer, then glints everywhere
+    at(14.2, (t) => noise(t, 3.4, { ft: "bandpass", f0: 300, f1: 5200, q: 0.7, vol: 0.12, att: 2.6 }));
+    at(15, (t) => timp(t, 0.4));
+    glints(15, 18, 16, 0.035);
 
-    // 5 Rose: a gentle build
-    at(29, (t) => sub(34, t, 6, 0.14));
+    // 5 Blue orb: crystalline, weightless
+    at(18, (t) => { sub(26, t, 5.2, 0.16); if (strings) pad([38, 50, 57, 62, 64, 69], t, 5.2, 0.07, 1.4); });
+    [74, 77, 81, 84, 88, 84, 81, 77, 74, 81].forEach((m, i) => at(18.3 + i * 0.48, (t) => pluck(m, t, 0.05)));
+
+    // 6 Name: strings swell while particles gather; one soft bell when it is formed
     if (strings) {
-      at(29, (t) => pad([34, 46, 53, 58, 62], t, 2.3, 0.085, 1)); at(31.2, (t) => pad([43, 55, 58, 62, 67], t, 2.2, 0.09, 1.1)); at(33.3, (t) => pad([33, 45, 52, 57, 61], t, 2.2, 0.095, 1.3));
-      at(29.2, (t) => bow(74, t, 2, 0.06)); at(31.3, (t) => bow(77, t, 1.8, 0.06)); at(33.3, (t) => bow(81, t, 2, 0.065));
+      at(23, (t) => pad([34, 46, 53, 58, 62], t, 2.6, 0.085, 1)); at(25.5, (t) => pad([43, 55, 58, 62, 67], t, 2.6, 0.09, 1.1)); at(27.8, (t) => pad([33, 45, 52, 57, 61], t, 2.4, 0.09, 1.2));
+      at(23.2, (t) => bow(74, t, 2.2, 0.06)); at(25.6, (t) => bow(77, t, 2.2, 0.06)); at(27.8, (t) => bow(81, t, 2.2, 0.065));
     }
-    [33, 33.6, 34.1, 34.5, 34.8].forEach((x, i) => at(x, (t) => timp(t, 0.2 + i * 0.07)));
-    at(32.6, (t) => noise(t, 2.6, { ft: "bandpass", f0: 600, f1: 6000, q: 0.6, vol: 0.08, att: 2.2 }));
+    [24.6, 25.1, 25.6, 26, 26.3].forEach((x, i) => at(x, (t) => timp(t, 0.18 + i * 0.07)));
+    at(26.3, (t) => { chime(86, t, 0.13); chime(74, t, 0.07); chime(81, t, 0.07); });
+    glints(26.6, 29.4, 8, 0.03);
 
-    // 6 Name: one bell per letter, exactly on the reveal
-    at(35, (t) => { if (strings) pad([38, 50, 57, 62, 65, 69], t, 6.4, 0.07, 0.9); sub(26, t, 6, 0.12); });
-    for (let i = 0; i < 5; i++) at(tl.nameStart + i * tl.step, (t) => { chime([74, 77, 81, 84, 86][i], t, 0.14); chime([62, 65, 69, 72, 74][i], t, 0.05); });
-    at(40.2, (t) => [93, 96, 98, 100, 101].forEach((m, j) => ping(m, t + j * 0.09, 0.03)));
-
-    // 7 Portrait: orchestral climax
-    if (strings) { at(41, (t) => pad([38, 45, 50, 54, 57, 62, 66], t, 5.2, 0.11, 1.6)); at(41.3, (t) => bow(81, t, 1.5, 0.07)); at(42.7, (t) => bow(86, t, 3.2, 0.075)); }
-    at(41, (t) => { timp(t, 0.5); noise(t, 2.3, { ft: "bandpass", f0: 300, f1: 6500, q: 0.6, vol: 0.12, att: 1.9 }); });
-    at(43, (t) => timp(t, 0.5));
-    at(43.2, (t) => { sub(26, t, 3, 0.3); noise(t, 3, { ft: "highpass", f0: 4500, vol: 0.07, att: 0.02 }); });
+    // 7 Name returns to the orb, the orb expands: orchestral climax as the photograph forms
+    at(29.6, (t) => noise(t, 1.8, { ft: "bandpass", f0: 6000, f1: 300, q: 0.7, vol: 0.08, att: 0.9 }));
+    if (strings) { at(31.2, (t) => pad([38, 45, 50, 54, 57, 62, 66], t, 5.2, 0.11, 1.6)); at(31.5, (t) => bow(81, t, 1.5, 0.07)); at(32.9, (t) => bow(86, t, 3.2, 0.075)); }
+    at(31.2, (t) => { timp(t, 0.5); noise(t, 2.6, { ft: "bandpass", f0: 300, f1: 6500, q: 0.6, vol: 0.12, att: 2 }); sub(26, t, 3, 0.28); });
+    at(32.4, (t) => timp(t, 0.4)); at(33.4, (t) => { timp(t, 0.5); noise(t, 3, { ft: "highpass", f0: 4500, vol: 0.06, att: 0.02 }); });
+    at(33.6, (t) => [93, 96, 98, 100, 101].forEach((m, j) => ping(m, t + j * 0.09, 0.03)));
   };
 })();
