@@ -1,0 +1,26 @@
+/* cinematic.css: styles for the intro only. Nothing here touches the portrait page. */
+#cine { position: fixed; inset: 0; z-index: 30; background: #05060a; overflow: hidden; color: #f4e3bd; -webkit-tap-highlight-color: transparent }
+#cine canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+#cine-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, .5) 100%) }
+
+/* Opening screen: a thin ring that fills while assets load, then becomes the start button. */
+#cine-start { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; min-height: 0; padding: 0; margin: -66px 0 0 -66px; border: 0; border-radius: 50%; justify-content: center; background: none; color: #f4d9a0; font: 34px/1 "Great Vibes", "Snell Roundhand", cursive; transition: opacity .7s ease, transform .7s ease }
+#cine-start span { opacity: .35; transition: opacity .8s ease }
+#cine-start.ready span { opacity: 1 }
+#cine-start:disabled { cursor: progress }
+#cine-start:hover, #cine-start:active { background: none }
+#cine-start .ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#e8c47a calc(var(--p, 0) * 1turn), rgba(232, 196, 122, .16) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)) }
+#cine-start.ready .ring { animation: cine-breathe 2.8s ease-in-out infinite }
+@keyframes cine-breathe { 50% { opacity: .45 } }
+#cine.playing #cine-start { opacity: 0; transform: scale(1.12); pointer-events: none }
+
+/* Skip and mute: only while playing. */
+#cine-skip, #cine-mute { position: absolute; top: calc(12px + env(safe-area-inset-top)); min-height: 40px; padding: 0 14px; border: 1px solid rgba(244, 227, 189, .25); border-radius: 20px; background: rgba(5, 6, 10, .35); color: #f4e3bd; font: 13px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .8s ease; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
+#cine-skip { right: calc(12px + env(safe-area-inset-right)) }
+#cine-mute { right: calc(88px + env(safe-area-inset-right)); width: 40px; padding: 0; justify-content: center }
+#cine-mute svg { width: 20px; height: 20px }
+#cine-mute .off, #cine-mute.muted .on { display: none }
+#cine-mute.muted .off { display: block }
+#cine.playing #cine-skip, #cine.playing #cine-mute { opacity: .8; pointer-events: auto }
+#cine.playing #cine-skip:hover, #cine.playing #cine-mute:hover { opacity: 1; background: rgba(244, 227, 189, .12) }

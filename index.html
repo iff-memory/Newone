@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Living Pixel Portrait</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cinematic.css">
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait made of tiny pixels"></canvas>
+  <div id="welcome" hidden>
+    <h1>Living Pixel Portrait</h1>
+    <p>Your photo stays on your device.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden></label>
+  </div>
+  <div id="toast" hidden></div>
+  <nav id="bar">
+    <button data-act="replay">Replay</button>
+    <button data-act="full">Full screen</button>
+    <button data-act="fit">Fill / Fit</button>
+    <button data-act="burst">Burst</button>
+    <button data-act="wave">Wave</button>
+    <button data-act="style">Style</button>
+    <button data-act="theme">Theme</button>
+    <button data-act="eyes">Set eyes</button>
+    <button data-act="photo">Photo</button>
+    <button data-act="save">Save</button>
+  </nav>
+  <script src="portrait.js"></script>
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="cinematic-camera.js"></script>
+  <script src="cinematic-audio.js"></script>
+  <script src="cinematic-assets.js"></script>
+  <script src="cinematic-intro.js"></script>
+</body>
+</html>
